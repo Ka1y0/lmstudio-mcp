@@ -98,6 +98,16 @@ The server exposes 18 tools:
 | `lmstudio_load_model` | mutating | Load an already-downloaded model; disabled by default. |
 | `lmstudio_unload_model` | mutating | Unload one explicit identifier; disabled by default. |
 
+## For LLMs and Agents
+
+Machine-oriented documentation is intentionally separate from this human overview:
+
+- [`llms.txt`](llms.txt) is the concise routing and safety index.
+- [`docs/LLM_USAGE.md`](docs/LLM_USAGE.md) is the canonical agent operating manual.
+- [`docs/mcp-tools.json`](docs/mcp-tools.json) is generated from the actual MCP registry and contains every current tool schema plus operational metadata.
+
+Run `pnpm docs:tools` after tool changes and `pnpm docs:check` to detect drift.
+
 All tools with output schemas return both human-readable `content` and machine-readable `structuredContent`.
 
 ## Streaming verification

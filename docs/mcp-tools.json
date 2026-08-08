@@ -1,0 +1,1253 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "lmstudio-mcp",
+  "projectVersion": "0.3.0-beta.0",
+  "generatedFrom": "MCP tools/list plus src/toolDocumentation.ts operational metadata",
+  "toolCount": 18,
+  "tools": [
+    {
+      "name": "lmstudio_status",
+      "description": "Return a read-only local LM Studio health summary, including API and model counts.",
+      "mutating": false,
+      "runtimeClass": "SHORT",
+      "category": "status",
+      "likelyEndpointUsage": [
+        "GET /api/v1/models",
+        "GET /v1/models",
+        "lms server status",
+        "lms ps"
+      ],
+      "notes": [
+        "A stopped server is structured state, not a process crash."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "serverRunning": {
+            "type": "boolean"
+          },
+          "host": {
+            "type": "string"
+          },
+          "port": {
+            "type": "number"
+          },
+          "localhostOnly": {
+            "type": "boolean"
+          },
+          "lmStudioVersion": {
+            "type": "string"
+          },
+          "lmsVersion": {
+            "type": "string"
+          },
+          "authenticationRequired": {
+            "type": "boolean"
+          },
+          "apiReachability": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "downloadedModelCount": {
+            "type": "number"
+          },
+          "loadedModelCount": {
+            "type": "number"
+          },
+          "modelSource": {
+            "type": "string"
+          },
+          "cliStatus": {},
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "serverRunning",
+          "host",
+          "port",
+          "localhostOnly",
+          "lmStudioVersion",
+          "lmsVersion",
+          "authenticationRequired",
+          "apiReachability",
+          "downloadedModelCount",
+          "loadedModelCount",
+          "modelSource",
+          "cliStatus",
+          "warnings"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "lmstudio_diagnose",
+      "description": "Run a high-level, non-mutating diagnostic suite against local LM Studio.",
+      "mutating": false,
+      "runtimeClass": "MEDIUM",
+      "category": "diagnostics",
+      "likelyEndpointUsage": [
+        "GET /api/v1/models",
+        "GET /v1/models",
+        "lms server status",
+        "lms ps"
+      ],
+      "notes": [
+        "Returns findings and suggested actions without applying them."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "overallStatus": {
+            "type": "string"
+          },
+          "health": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "checks": {
+            "type": "array",
+            "items": {}
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "probableCauses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "suggestedActions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "overallStatus",
+          "health",
+          "checks",
+          "warnings",
+          "failures",
+          "probableCauses",
+          "suggestedActions"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "lmstudio_validate_mcp",
+      "description": "Read and validate LM Studio's MCP JSON without changing it; secret-like values are redacted.",
+      "mutating": false,
+      "runtimeClass": "SHORT",
+      "category": "diagnostics",
+      "likelyEndpointUsage": [
+        "local LM Studio MCP configuration file"
+      ],
+      "notes": [
+        "Reads configuration only and redacts secret-like values."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {}
+    },
+    {
+      "name": "lmstudio_list_models",
+      "description": "List locally downloaded models and discoverable metadata. Read-only.",
+      "mutating": false,
+      "runtimeClass": "MEDIUM",
+      "category": "models",
+      "likelyEndpointUsage": [
+        "GET /api/v1/models",
+        "lms ls",
+        "GET /v1/models"
+      ],
+      "notes": [
+        "Fallback order depends on available local interfaces."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "architecture": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "string"
+                },
+                "quantization": {
+                  "type": "string"
+                },
+                "loaded": {
+                  "type": "boolean"
+                },
+                "maxContext": {
+                  "type": "number"
+                },
+                "raw": {}
+              },
+              "required": [
+                "id",
+                "loaded"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "source": {
+            "type": "string"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "models",
+          "source",
+          "warnings"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "lmstudio_list_loaded_models",
+      "description": "List model instances currently loaded in memory. Read-only.",
+      "mutating": false,
+      "runtimeClass": "SHORT",
+      "category": "models",
+      "likelyEndpointUsage": [
+        "lms ps"
+      ],
+      "notes": [
+        "An unavailable CLI produces structured unavailable state."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "models": {
+            "type": "array",
+            "items": {}
+          },
+          "source": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "models",
+          "source"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "lmstudio_inspect_model",
+      "description": "Return all discoverable local metadata and distinguish static capability from runtime configuration.",
+      "mutating": false,
+      "runtimeClass": "MEDIUM",
+      "category": "models",
+      "likelyEndpointUsage": [
+        "GET /api/v1/models",
+        "lms ls",
+        "lms ps"
+      ],
+      "notes": [
+        "Static capability and loaded runtime configuration remain separate."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Model id, key, path, or identifier"
+          }
+        },
+        "required": [
+          "model"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "found": {
+            "type": "boolean"
+          },
+          "capability": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "architecture": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "string"
+                },
+                "quantization": {
+                  "type": "string"
+                },
+                "loaded": {
+                  "type": "boolean"
+                },
+                "maxContext": {
+                  "type": "number"
+                },
+                "raw": {}
+              },
+              "required": [
+                "id",
+                "loaded"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "runtimeConfiguration": {
+            "type": "array",
+            "items": {}
+          },
+          "distinction": {
+            "type": "string"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "model",
+          "found",
+          "capability",
+          "runtimeConfiguration",
+          "distinction",
+          "warnings"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "lmstudio_test_inference",
+      "description": "Run one tiny deterministic inference against an explicitly selected local endpoint. Never falls back to cloud.",
+      "mutating": false,
+      "runtimeClass": "MEDIUM",
+      "category": "inference",
+      "likelyEndpointUsage": [
+        "POST /api/v1/chat",
+        "POST /v1/chat/completions",
+        "POST /v1/responses"
+      ],
+      "notes": [
+        "Uses exactly one selected endpoint and never falls back to cloud."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 16384
+          },
+          "endpoint": {
+            "type": "string",
+            "enum": [
+              "native",
+              "chat_completions",
+              "responses"
+            ]
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 256
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "transportSuccess": {
+            "type": "boolean"
+          },
+          "generationSuccess": {
+            "type": "boolean"
+          },
+          "reasoningOnly": {
+            "type": "boolean"
+          },
+          "visibleAnswerSuccess": {
+            "type": "boolean"
+          },
+          "exactSentinelSuccess": {
+            "type": "boolean"
+          },
+          "endpoint": {
+            "type": "string",
+            "enum": [
+              "native",
+              "chat_completions",
+              "responses"
+            ]
+          },
+          "model": {
+            "type": "string"
+          },
+          "response": {
+            "type": "string"
+          },
+          "reasoning": {
+            "type": "string"
+          },
+          "latencyMs": {
+            "type": "number"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "success",
+          "endpoint",
+          "latencyMs"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "lmstudio_test_endpoints",
+      "description": "Classify native chat, OpenAI chat completions, and Responses API as passed, unsupported, or failed.",
+      "mutating": false,
+      "runtimeClass": "LONG",
+      "category": "inference",
+      "likelyEndpointUsage": [
+        "POST /api/v1/chat",
+        "POST /v1/chat/completions",
+        "POST /v1/responses"
+      ],
+      "notes": [
+        "Runs one bounded inference per endpoint; support can differ by endpoint."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "endpoint": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "latencyMs": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "endpoint",
+                "status",
+                "latencyMs"
+              ],
+              "additionalProperties": {}
+            }
+          }
+        },
+        "required": [
+          "model",
+          "results"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "lmstudio_test_tool_calling",
+      "description": "Run a real deterministic local tool-call round trip with argument validation, fixture execution, result delivery, and continuation verification.",
+      "mutating": false,
+      "runtimeClass": "LONG",
+      "category": "capabilities",
+      "likelyEndpointUsage": [
+        "POST /api/v1/chat",
+        "POST /v1/chat/completions",
+        "POST /v1/responses"
+      ],
+      "notes": [
+        "Uses only an inert deterministic synthetic fixture and performs no arbitrary action."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "endpoint": {
+            "type": "string",
+            "enum": [
+              "native",
+              "chat_completions",
+              "responses",
+              "all"
+            ]
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "model": {
+            "type": "string"
+          },
+          "selectedEndpoint": {
+            "type": "string"
+          },
+          "roundTripVerified": {
+            "type": "boolean"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "endpoint": {
+                  "type": "string"
+                },
+                "classification": {
+                  "type": "string"
+                },
+                "capabilityPassed": {
+                  "type": "boolean"
+                },
+                "toolCallObserved": {
+                  "type": "boolean"
+                },
+                "argumentsValid": {
+                  "type": "boolean"
+                },
+                "toolExecuted": {
+                  "type": "boolean"
+                },
+                "toolResultDelivered": {
+                  "type": "boolean"
+                },
+                "continuationObserved": {
+                  "type": "boolean"
+                },
+                "finalAnswerCorrect": {
+                  "type": "boolean"
+                },
+                "latencyMs": {
+                  "type": "number"
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {}
+                },
+                "warnings": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {}
+                }
+              },
+              "required": [
+                "endpoint",
+                "classification",
+                "capabilityPassed",
+                "toolCallObserved",
+                "argumentsValid",
+                "toolExecuted",
+                "toolResultDelivered",
+                "continuationObserved",
+                "finalAnswerCorrect",
+                "latencyMs",
+                "steps",
+                "warnings",
+                "errors"
+              ],
+              "additionalProperties": {}
+            }
+          }
+        },
+        "required": [
+          "success",
+          "model",
+          "selectedEndpoint",
+          "roundTripVerified",
+          "results"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "lmstudio_test_streaming_tool_calling",
+      "description": "Verify a real streamed Chat Completions tool-call round trip, including fragmented delta reassembly, strict argument validation, fixture execution, streamed continuation, progress, and cancellation.",
+      "mutating": false,
+      "runtimeClass": "LONG",
+      "category": "capabilities",
+      "likelyEndpointUsage": [
+        "POST /v1/chat/completions (streaming)"
+      ],
+      "notes": [
+        "Supports MCP progress and cancellation; other streaming endpoint families are not claimed verified."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "model": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string",
+            "const": "chat_completions"
+          },
+          "classification": {
+            "type": "string"
+          },
+          "streamCompleted": {
+            "type": "boolean"
+          },
+          "fragmentedToolCallReassembled": {
+            "type": "boolean"
+          },
+          "toolCallCount": {
+            "type": "number"
+          },
+          "argumentsValid": {
+            "type": "boolean"
+          },
+          "toolExecuted": {
+            "type": "boolean"
+          },
+          "toolResultDelivered": {
+            "type": "boolean"
+          },
+          "continuationObserved": {
+            "type": "boolean"
+          },
+          "finalAnswerCorrect": {
+            "type": "boolean"
+          },
+          "latencyMs": {
+            "type": "number"
+          },
+          "steps": {
+            "type": "array",
+            "items": {}
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "required": [
+          "success",
+          "model",
+          "endpoint",
+          "classification",
+          "streamCompleted",
+          "fragmentedToolCallReassembled",
+          "toolCallCount",
+          "argumentsValid",
+          "toolExecuted",
+          "toolResultDelivered",
+          "continuationObserved",
+          "finalAnswerCorrect",
+          "latencyMs",
+          "steps",
+          "warnings",
+          "errors"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "lmstudio_test_structured_output",
+      "description": "Test JSON Schema enforcement independently from JSON mode and prompt-only JSON, then validate output with Ajv.",
+      "mutating": false,
+      "runtimeClass": "LONG",
+      "category": "capabilities",
+      "likelyEndpointUsage": [
+        "POST /api/v1/chat",
+        "POST /v1/chat/completions",
+        "POST /v1/responses"
+      ],
+      "notes": [
+        "Separates schema enforcement, JSON mode, prompt-only JSON, and unsupported behavior."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "endpoint": {
+            "type": "string",
+            "enum": [
+              "native",
+              "chat_completions",
+              "responses",
+              "all"
+            ]
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "model": {
+            "type": "string"
+          },
+          "selectedEndpoint": {
+            "type": "string"
+          },
+          "schemaEnforcedVerified": {
+            "type": "boolean"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "endpoint": {
+                  "type": "string"
+                },
+                "mode": {
+                  "type": "string"
+                },
+                "capabilityPassed": {
+                  "type": "boolean"
+                },
+                "validJson": {
+                  "type": "boolean"
+                },
+                "schemaValid": {
+                  "type": "boolean"
+                },
+                "expectedContentCorrect": {
+                  "type": "boolean"
+                },
+                "latencyMs": {
+                  "type": "number"
+                },
+                "warnings": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {}
+                }
+              },
+              "required": [
+                "endpoint",
+                "mode",
+                "capabilityPassed",
+                "validJson",
+                "schemaValid",
+                "expectedContentCorrect",
+                "latencyMs",
+                "warnings",
+                "errors"
+              ],
+              "additionalProperties": {}
+            }
+          }
+        },
+        "required": [
+          "success",
+          "model",
+          "selectedEndpoint",
+          "schemaEnforcedVerified",
+          "results"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "lmstudio_capabilities",
+      "description": "Separate DECLARED metadata, passively DETECTED support, and live VERIFIED capability evidence recorded in this MCP process.",
+      "mutating": false,
+      "runtimeClass": "MEDIUM",
+      "category": "capabilities",
+      "likelyEndpointUsage": [
+        "GET /api/v1/models",
+        "GET /v1/models",
+        "process-local verified evidence"
+      ],
+      "notes": [
+        "VERIFIED evidence exists only after a successful live test in the current server process."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "model": {
+            "type": "string"
+          },
+          "declared": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "detected": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "verified": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "separation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "success",
+          "model",
+          "declared",
+          "detected",
+          "verified",
+          "separation"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "lmstudio_security_audit",
+      "description": "Read-only audit of loopback binding, LAN exposure, CORS, authentication, sensitive logging, and remote destinations.",
+      "mutating": false,
+      "runtimeClass": "MEDIUM",
+      "category": "security",
+      "likelyEndpointUsage": [
+        "GET /api/v1/models",
+        "local LM Studio settings when available"
+      ],
+      "notes": [
+        "Reports findings without changing LM Studio or host security settings."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "readOnly": {
+            "type": "boolean"
+          },
+          "localhostOnly": {
+            "type": "boolean"
+          },
+          "lanExposureDetected": {
+            "type": "boolean"
+          },
+          "corsEnabled": {
+            "type": "boolean"
+          },
+          "authenticationRequired": {
+            "type": "boolean"
+          },
+          "sensitiveLoggingEnabled": {
+            "type": "boolean"
+          },
+          "remoteDestinationConfigured": {
+            "type": "boolean"
+          },
+          "findings": {
+            "type": "array",
+            "items": {}
+          },
+          "changedSettings": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success",
+          "readOnly",
+          "localhostOnly",
+          "lanExposureDetected",
+          "corsEnabled",
+          "authenticationRequired",
+          "sensitiveLoggingEnabled",
+          "remoteDestinationConfigured",
+          "findings",
+          "changedSettings"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "lmstudio_export_capability_snapshot",
+      "description": "Return a deterministic-schema, secret-free capability snapshot plus canonical JSON and its SHA-256 digest. This tool does not write files or rerun capability tests.",
+      "mutating": false,
+      "runtimeClass": "MEDIUM",
+      "category": "capabilities",
+      "likelyEndpointUsage": [
+        "local health inspection",
+        "process-local verified evidence"
+      ],
+      "notes": [
+        "Does not rerun capability tests or write files; returns canonical JSON and SHA-256."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "snapshot": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "canonicalJson": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "hashScope": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "success",
+          "snapshot",
+          "canonicalJson",
+          "sha256",
+          "hashScope"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "lmstudio_benchmark",
+      "description": "Run at most five small streaming requests and report only measurements actually available.",
+      "mutating": false,
+      "runtimeClass": "LONG",
+      "category": "inference",
+      "likelyEndpointUsage": [
+        "POST /v1/chat/completions (streaming)"
+      ],
+      "notes": [
+        "Runs one request by default and at most five; absent measurements are omitted."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "runs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 16384
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {}
+    },
+    {
+      "name": "lmstudio_capture_logs",
+      "description": "Capture a bounded lms log stream, redact secrets, and always terminate the child process.",
+      "mutating": false,
+      "runtimeClass": "MEDIUM",
+      "category": "diagnostics",
+      "likelyEndpointUsage": [
+        "lms log stream"
+      ],
+      "notes": [
+        "Capture is bounded to 1-120 seconds, redacted, and the child process is terminated."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {}
+    },
+    {
+      "name": "lmstudio_load_model",
+      "description": "MUTATING and disabled by default. Validates a downloaded model and context before invoking lms load; never downloads.",
+      "mutating": true,
+      "runtimeClass": "LONG",
+      "category": "control",
+      "mutationRequirement": "LMSTUDIO_MCP_ALLOW_MUTATIONS=true",
+      "likelyEndpointUsage": [
+        "local model discovery",
+        "lms load --estimate-only",
+        "lms load"
+      ],
+      "notes": [
+        "Requires a locally present model and never downloads one; estimate_only still requires mutation opt-in."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "context_length": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 1048576
+          },
+          "identifier": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[A-Za-z0-9._:-]+$"
+          },
+          "estimate_only": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "model"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {}
+    },
+    {
+      "name": "lmstudio_unload_model",
+      "description": "MUTATING and disabled by default. Requires one explicit loaded identifier and never unloads all models.",
+      "mutating": true,
+      "runtimeClass": "MEDIUM",
+      "category": "control",
+      "mutationRequirement": "LMSTUDIO_MCP_ALLOW_MUTATIONS=true",
+      "likelyEndpointUsage": [
+        "lms ps",
+        "lms unload"
+      ],
+      "notes": [
+        "Requires one explicit loaded identifier and never unloads all models."
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "required": [
+          "identifier"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {}
+    }
+  ]
+}

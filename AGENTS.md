@@ -21,6 +21,9 @@ Maintain `lmstudio-mcp` as a production-quality, local-only MCP stdio server. It
 - `src/lmstudio/capabilityEvidence.ts`: process-local verified evidence; never persist capability claims as facts.
 - `src/lmstudio/capabilities.ts`: strict DECLARED/DETECTED/VERIFIED synthesis.
 - `src/lmstudio/securityAudit.ts`: read-only local security inspection.
+- `src/toolDocumentation.ts`: operational metadata merged into the generated LLM tool reference.
+- `src/toolReference.ts`: introspects the real MCP registry and builds `docs/mcp-tools.json`.
+- `llms.txt` and `docs/LLM_USAGE.md`: LLM routing index and canonical agent operating manual.
 - `src/tools/`: Zod schemas and MCP registrations grouped by responsibility.
 - `tests/unit`: isolated security and validation tests.
 - `tests/integration`: live LM Studio tests that skip when unavailable.
@@ -74,6 +77,8 @@ codex mcp list
 - Preserve both MCP `content` and `structuredContent` for tools with `outputSchema`; SDK validation failures are regressions.
 - Validate every MCP input with Zod and keep inference/benchmark limits small.
 - Add tests for every safety-sensitive change.
+- Every tool addition, removal, rename, description change, or schema change must update `src/toolDocumentation.ts`, `docs/LLM_USAGE.md`, and regenerated `docs/mcp-tools.json`.
+- Run `pnpm docs:tools` after tool changes. Keep the automated registry/reference/manual drift test passing; do not hand-edit generated tool schemas.
 - Use the official MCP SDK for server and smoke-client protocol behavior.
 - Never write diagnostic messages to stdout from the server; stderr only.
 - Keep dependencies minimal and avoid telemetry-bearing libraries.

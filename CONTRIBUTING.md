@@ -9,6 +9,8 @@ Contributions are welcome. Please open an issue before a large behavioral change
 3. Run `pnpm check` before submitting a change.
 4. Add a focused test for every safety-sensitive or externally visible change.
 
+Any MCP tool name, description, input schema, or output schema change must also update the operational metadata and agent manual. Run `pnpm docs:tools`, then keep `pnpm docs:check` and the documentation drift test passing.
+
 Live integration tests require an already-running loopback LM Studio server. They must remain optional and must never download, load, or unload a model.
 
 ## Design constraints

@@ -1,12 +1,12 @@
 {
   "name": "lmstudio-mcp",
-  "version": "1.0.0",
+  "version": "0.3.0-beta.0",
   "private": false,
   "description": "Local-only MCP server for diagnosing, testing, benchmarking, and safely controlling LM Studio.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": ["dist", "docs", "llms.txt", "README.md", "LICENSE"],
   "bin": {
     "lmstudio-mcp": "dist/index.js"
   },
@@ -18,7 +18,9 @@
     "test:unit": "node node_modules/vitest/vitest.mjs run tests/unit",
     "test:integration": "node node_modules/vitest/vitest.mjs run tests/integration",
     "test:mcp": "node node_modules/vitest/vitest.mjs run tests/mcp",
-    "check": "node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit && node node_modules/vitest/vitest.mjs run",
+    "docs:tools": "node node_modules/tsx/dist/cli.mjs scripts/generate-tool-docs.ts",
+    "docs:check": "node node_modules/tsx/dist/cli.mjs scripts/generate-tool-docs.ts --check",
+    "check": "node node_modules/typescript/bin/tsc -p tsconfig.json --noEmit && node node_modules/tsx/dist/cli.mjs scripts/generate-tool-docs.ts --check && node node_modules/vitest/vitest.mjs run",
     "prepack": "node node_modules/typescript/bin/tsc -p tsconfig.json"
   },
   "engines": {

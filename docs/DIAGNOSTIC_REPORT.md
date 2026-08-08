@@ -1,7 +1,7 @@
 # LM Studio MCP Diagnostic Report
 
 Date: 2026-08-07 (Asia/Taipei)  
-Project: `Project_LMStudio_MCP`  
+Project: `lmstudio-mcp`
 MCP server: `lmstudio-mcp`
 
 No credentials or secret values are included in this report.

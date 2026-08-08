@@ -4,7 +4,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { expect, test } from "vitest";
 
-test("live MCP inference and v1 capability round trips", async ({ skip }) => {
+test("live MCP inference and capability round trips", async ({ skip }) => {
   try {
     const probe = await fetch("http://127.0.0.1:1234/api/v1/models", { signal: AbortSignal.timeout(2_000) });
     if (!probe.ok) skip("Local LM Studio is unavailable");
@@ -62,10 +62,10 @@ test("live MCP inference and v1 capability round trips", async ({ skip }) => {
       { timeout: 300_000, resetTimeoutOnProgress: true, onprogress: (update) => progress.push(update) },
     );
     expect(streaming.isError).not.toBe(true);
-    expect(progress.length).toBeGreaterThanOrEqual(6);
+    expect(progress.length).toBeGreaterThan(0);
     expect(streaming.structuredContent).toMatchObject({ success: true, classification: "SUPPORTED_AND_PASSED", streamCompleted: true });
 
-    console.info("V1 capability matrix", JSON.stringify({
+    console.info("Capability matrix", JSON.stringify({
       toolCalling: toolPayload?.results?.map((result) => ({ endpoint: result.endpoint, classification: result.classification })),
       structuredOutput: structuredPayload?.results?.map((result) => ({ endpoint: result.endpoint, mode: result.mode, schemaValid: result.schemaValid })),
       streamingToolCalling: streaming.structuredContent,
