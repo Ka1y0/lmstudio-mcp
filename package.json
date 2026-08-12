@@ -29,11 +29,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Ka1y0/lmstudio-mcp.git"
+    "url": "git+https://github.com/Ka1y0/lmstudio_mcp.git"
   },
-  "homepage": "https://github.com/Ka1y0/lmstudio-mcp#readme",
+  "homepage": "https://github.com/Ka1y0/lmstudio_mcp#readme",
   "bugs": {
-    "url": "https://github.com/Ka1y0/lmstudio-mcp/issues"
+    "url": "https://github.com/Ka1y0/lmstudio_mcp/issues"
   },
   "keywords": ["mcp", "lm-studio", "local-llm", "diagnostics", "model-context-protocol"],
   "packageManager": "pnpm@10.28.1",

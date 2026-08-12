@@ -35,8 +35,8 @@ The implementation is cross-platform TypeScript. macOS is live-verified; Linux a
 ## Install and build
 
 ```sh
-git clone https://github.com/Ka1y0/lmstudio-mcp.git
-cd lmstudio-mcp
+git clone https://github.com/Ka1y0/lmstudio_mcp.git
+cd lmstudio_mcp
 corepack enable
 pnpm install --frozen-lockfile
 pnpm build

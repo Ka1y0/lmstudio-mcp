@@ -3,7 +3,7 @@
 Purpose: local-only MCP stdio server for inspecting, diagnosing, testing, benchmarking, and explicitly controlling LM Studio. It uses LM Studio's loopback REST/OpenAI-compatible APIs and the local `lms` CLI. It has no cloud fallback or telemetry.
 
 Version: 0.3.0-beta.0
-Repository: https://github.com/Ka1y0/lmstudio-mcp
+Repository: https://github.com/Ka1y0/lmstudio_mcp
 
 Canonical structure:
 - `src/index.ts`: MCP stdio entry point.
